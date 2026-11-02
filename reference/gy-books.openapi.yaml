@@ -242,14 +242,14 @@ paths:
           in: query
           description: Page of the list.
           required: true
-          example: 0
+          example: ''
           schema:
             type: number
         - name: size
           in: query
           description: Page size.
           required: true
-          example: 0
+          example: ''
           schema:
             type: number
       responses:
@@ -1056,14 +1056,14 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: Authorization

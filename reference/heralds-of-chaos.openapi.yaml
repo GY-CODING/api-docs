@@ -9,6 +9,8 @@ tags:
   - name: Items
   - name: Worlds
   - name: Places
+  - name: Management
+  - name: Operations
 paths:
   /characters/{id}:
     get:
@@ -133,14 +135,14 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: lang
@@ -309,14 +311,14 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: lang
@@ -482,14 +484,14 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: lang
@@ -819,14 +821,14 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: lang
@@ -885,14 +887,14 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 0
+          example: ''
           schema:
             type: integer
         - name: lang
@@ -1734,6 +1736,288 @@ paths:
         - COMMON
         - DEVELOPER
         - ADMIN
+  /operations/order:
+    put:
+      summary: Reorder Collection
+      deprecated: false
+      description: Reorders a specific collection.
+      tags:
+        - Management
+        - Operations
+      parameters:
+        - name: collection
+          in: query
+          description: Target collection.
+          required: true
+          schema:
+            type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              description: Order object.
+              type: object
+              properties:
+                order:
+                  type: array
+                  items:
+                    type: string
+                    description: Entity identifier.
+                  description: List of ordered entities.
+                collection:
+                  type: string
+                  enum:
+                    - CHARACTER
+                    - CREATURE
+                    - ITEM
+                    - PLACE
+                    - WORLD
+                  description: Target collection.
+              required:
+                - order
+                - collection
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - ADMIN
+    patch:
+      summary: Move Entity
+      deprecated: false
+      description: Moves an entity within its collection.
+      tags:
+        - Management
+        - Operations
+      parameters:
+        - name: collection
+          in: query
+          description: Target collection.
+          required: true
+          schema:
+            type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: id
+          in: query
+          description: Identifier of the entity to be moved.
+          required: true
+          schema:
+            type: string
+        - name: position
+          in: query
+          description: Position for the entity to be placed at.
+          required: true
+          schema:
+            type: integer
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - ADMIN
+  /operations/order/rebuild:
+    post:
+      summary: Rebuild Collection
+      deprecated: false
+      description: Rebuilds a specific collection.
+      tags:
+        - Management
+        - Operations
+      parameters:
+        - name: collection
+          in: query
+          description: >-
+            Target collection. In this case, if it is not present, every
+            collection will be targeted.
+          required: false
+          schema:
+            type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - ADMIN
+  /operations/translations/fill:
+    post:
+      summary: Fill Translations
+      deprecated: false
+      description: Re-fills or fills every translation for a specific collection.
+      tags:
+        - Management
+        - Operations
+      parameters:
+        - name: collection
+          in: query
+          description: >-
+            Target collection. In this case, if it is not present, every
+            collection will be targeted.
+          required: false
+          schema:
+            type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Translation'
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - ADMIN
 webhooks: {}
 components:
   schemas:
@@ -2018,6 +2302,50 @@ components:
         - description
         - image
       description: Creature object.
+    Order:
+      type: object
+      properties:
+        order:
+          type: array
+          items:
+            type: string
+            description: Entity identifier.
+          description: List of ordered entities.
+        collection:
+          type: string
+          enum:
+            - CHARACTER
+            - CREATURE
+            - ITEM
+            - PLACE
+            - WORLD
+          description: Target collection.
+      required:
+        - order
+        - collection
+      description: Order Object.
+    Translation:
+      type: object
+      properties:
+        filled:
+          type: array
+          items:
+            type: string
+            description: Entity identifier.
+          description: List of translated entities.
+        collection:
+          type: string
+          enum:
+            - CHARACTER
+            - CREATURE
+            - ITEM
+            - PLACE
+            - WORLD
+          description: Target collection.
+      required:
+        - filled
+        - collection
+      description: Order Object.
     Translated String:
       type: object
       properties:
