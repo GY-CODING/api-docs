@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Default module
+  title: Heralds of Chaos
   description: ''
   version: 1.0.0
 tags:
@@ -9,6 +9,8 @@ tags:
   - name: Items
   - name: Worlds
   - name: Places
+  - name: Management
+  - name: Operations
 paths:
   /characters/{id}:
     get:
@@ -24,14 +26,14 @@ paths:
           in: path
           description: Character's identifier.
           required: true
-          example: odin
+          example: ''
           schema:
             type: string
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -44,7 +46,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Character'
-                description: Character object.
+                description: Character.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -64,6 +66,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /characters/list:
     get:
@@ -77,9 +80,9 @@ paths:
       parameters:
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -94,7 +97,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Character'
-                  description: Character object.
+                  description: Character.
                 description: List of characters.
                 uniqueItems: true
           headers: {}
@@ -116,6 +119,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /characters/page:
     get:
@@ -131,21 +135,21 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 1
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 10
+          example: ''
           schema:
             type: integer
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -160,7 +164,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Character'
-                  description: Character object.
+                  description: Character.
                 description: List of characters.
                 uniqueItems: true
           headers: {}
@@ -182,6 +186,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /creatures/{id}:
     get:
@@ -197,14 +202,14 @@ paths:
           in: path
           description: Creature's identifier.
           required: true
-          example: audumbla
+          example: ''
           schema:
             type: string
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -217,7 +222,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Creature'
-                description: Creature object.
+                description: Creature.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -237,6 +242,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /creatures/list:
     get:
@@ -250,9 +256,9 @@ paths:
       parameters:
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -267,7 +273,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Creature'
-                  description: Creature object.
+                  description: Creature.
                 description: List of creatures.
                 uniqueItems: true
           headers: {}
@@ -289,6 +295,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /creatures/page:
     get:
@@ -304,21 +311,21 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 1
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 10
+          example: ''
           schema:
             type: integer
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -333,7 +340,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Creature'
-                  description: Creature object.
+                  description: Creature.
                 description: List of creatures.
                 uniqueItems: true
           headers: {}
@@ -355,6 +362,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /items/{id}:
     get:
@@ -368,14 +376,14 @@ paths:
           in: path
           description: Item's identifier.
           required: true
-          example: mjolnir
+          example: ''
           schema:
             type: string
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -388,7 +396,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Item'
-                description: Item object.
+                description: Item.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -408,6 +416,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /items/list:
     get:
@@ -421,9 +430,9 @@ paths:
       parameters:
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -438,7 +447,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Item'
-                  description: Item object.
+                  description: Item.
                 description: List of items.
           headers: {}
         '400':
@@ -459,6 +468,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /items/page:
     get:
@@ -474,21 +484,21 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 1
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 10
+          example: ''
           schema:
             type: integer
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -503,7 +513,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Item'
-                  description: Item object.
+                  description: Item.
                 description: List of items.
           headers: {}
         '400':
@@ -524,6 +534,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/{id}:
     get:
@@ -537,14 +548,14 @@ paths:
           in: path
           description: World's identifier.
           required: true
-          example: asgard
+          example: ''
           schema:
             type: string
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -557,7 +568,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/World'
-                description: World object.
+                description: World.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -577,6 +588,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/places/{id}:
     get:
@@ -590,14 +602,14 @@ paths:
           in: path
           description: Place's identifier.
           required: true
-          example: idavoll
+          example: ''
           schema:
             type: string
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -610,7 +622,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Place'
-                description: Place object.
+                description: Place.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -630,6 +642,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/list:
     get:
@@ -643,9 +656,9 @@ paths:
       parameters:
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -660,7 +673,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/World'
-                  description: World object.
+                  description: World.
                 description: List of worlds.
           headers: {}
         '400':
@@ -681,6 +694,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/places/list:
     get:
@@ -694,9 +708,9 @@ paths:
       parameters:
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -711,7 +725,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Place'
-                  description: Place object.
+                  description: Place.
                 description: List of places.
           headers: {}
         '400':
@@ -732,6 +746,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/places/{id}/list:
     get:
@@ -747,14 +762,14 @@ paths:
           in: path
           description: World's identifier.
           required: true
-          example: asgard
+          example: ''
           schema:
             type: string
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -769,7 +784,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Place'
-                  description: Place object.
+                  description: Place.
                 description: List of places.
           headers: {}
         '400':
@@ -790,6 +805,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/page:
     get:
@@ -805,21 +821,21 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 1
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 10
+          example: ''
           schema:
             type: integer
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -834,7 +850,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/World'
-                  description: World object.
+                  description: World.
                 description: List of worlds.
           headers: {}
         '400':
@@ -855,6 +871,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/places/page:
     get:
@@ -870,21 +887,21 @@ paths:
           in: query
           description: Number of page.
           required: true
-          example: 1
+          example: ''
           schema:
             type: integer
         - name: size
           in: query
           description: Amount of elements to show on one page.
           required: true
-          example: 10
+          example: ''
           schema:
             type: integer
         - name: lang
           in: query
-          description: Language of the response.
+          description: Language selector.
           required: true
-          example: es
+          example: ''
           schema:
             type: string
             enum:
@@ -899,7 +916,7 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Place'
-                  description: Place object.
+                  description: Place.
                 description: List of places.
           headers: {}
         '400':
@@ -920,6 +937,7 @@ paths:
       security: []
       x-roles:
         - COMMON
+        - DEVELOPER
         - ADMIN
   /characters:
     post:
@@ -931,42 +949,18 @@ paths:
       parameters:
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Character2'
-            example:
-              name:
-                es: Sífka
-                en: Sífka
-              description:
-                es: >-
-                  Hija de Humli y reina de Götaland. Heidrek se encaprichó de
-                  ella, tomándola como esposa a la fuerza, siendo esto un
-                  tormento para Sífka y para su padre. Motivos que harían que,
-                  tras la muerte de Heidrek y el cambio de herencia hacia
-                  Angantyr, Sífka apoyase la rebelión de su hijo Hlöd.
-                en: >-
-                  Daughter of Humli and queen of Götaland. Heidrek became
-                  infatuated with her and took her as his wife by force, a
-                  torment for both Sífka and her father. These circumstances led
-                  her, after Heidrek’s death and the shift of inheritance to
-                  Angantyr, to support her son Hlöd’s rebellion.
-              world: midgard
-              image: >-
-                https://raw.githubusercontent.com/GY-CODING/img-repo/main/fall-of-the-gods/characters/none.webp
-              title:
-                es: Reina de Götaland
-                en: Queen of Götaland
-              race:
-                es: Humano
-                en: Human
+              description: Character.
+            examples: {}
       responses:
         '200':
           description: ''
@@ -974,6 +968,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Character'
+                description: Character.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1007,30 +1002,23 @@ paths:
           in: query
           description: Character ID.
           required: true
-          example: yrsa
+          example: ''
           schema:
             type: string
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Character2'
-            example:
-              world: midgard
-              description:
-                es: >-
-                  En tiempos fue reina en Midgard del reino de Solor. Por
-                  razones desconocidas, Adils, su marido y rey, la desterró.
-                en: >-
-                  She was once queen of the kingdom of Solor in Midgard. For
-                  unknown reasons, Adils, her husband and king, exiled her.
+              description: Character.
+            examples: {}
       responses:
         '200':
           description: ''
@@ -1038,6 +1026,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Character'
+                description: Character.
           headers: {}
         '304':
           $ref: '#/components/responses/Not Modified'
@@ -1059,6 +1048,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     delete:
       summary: Remove Character
@@ -1070,24 +1061,20 @@ paths:
         - name: id
           in: query
           description: Character ID.
-          required: false
-          example: mogthrasir
+          required: true
+          example: ''
           schema:
             type: string
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       responses:
         '204':
           description: ''
-          content:
-            application/json:
-              schema:
-                type: 'null'
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1106,6 +1093,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
   /creatures:
     post:
@@ -1117,16 +1106,17 @@ paths:
       parameters:
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Creature5'
+              description: Creature.
             examples: {}
       responses:
         '200':
@@ -1135,6 +1125,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Creature'
+                description: Creature.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1156,6 +1147,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     patch:
       summary: Update Creature
@@ -1168,21 +1161,22 @@ paths:
           in: query
           description: Creature ID.
           required: true
-          example: creature_test
+          example: ''
           schema:
             type: string
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Creature5'
+              description: Creature.
             examples: {}
       responses:
         '200':
@@ -1191,6 +1185,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Creature'
+                description: Creature.
           headers: {}
         '304':
           $ref: '#/components/responses/Not Modified'
@@ -1212,6 +1207,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     delete:
       summary: Remove Creature
@@ -1223,24 +1220,20 @@ paths:
         - name: id
           in: query
           description: Creature ID.
-          required: false
-          example: creature
+          required: true
+          example: ''
           schema:
             type: string
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       responses:
         '204':
           description: ''
-          content:
-            application/json:
-              schema:
-                type: 'null'
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1259,6 +1252,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
   /items:
     post:
@@ -1270,16 +1265,17 @@ paths:
       parameters:
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Item1'
+              description: Item.
             examples: {}
       responses:
         '200':
@@ -1288,6 +1284,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Item'
+                description: Item.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1309,6 +1306,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     patch:
       summary: Update Item
@@ -1317,18 +1316,25 @@ paths:
       tags:
         - Items
       parameters:
-        - name: Authorization
-          in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+        - name: id
+          in: query
+          description: Item ID.
+          required: true
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Item1'
+              description: Item.
             examples: {}
       responses:
         '200':
@@ -1337,6 +1343,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Item'
+                description: Item.
           headers: {}
         '304':
           $ref: '#/components/responses/Not Modified'
@@ -1358,6 +1365,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     delete:
       summary: Remove Item
@@ -1369,24 +1378,20 @@ paths:
         - name: id
           in: query
           description: Item ID.
-          required: false
-          example: item
+          required: true
+          example: ''
           schema:
             type: string
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       responses:
         '204':
           description: ''
-          content:
-            application/json:
-              schema:
-                type: 'null'
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1405,6 +1410,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds:
     post:
@@ -1416,16 +1423,17 @@ paths:
       parameters:
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/World3'
+              description: World.
             examples: {}
       responses:
         '200':
@@ -1434,6 +1442,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/World'
+                description: World.
           headers: {}
         '400':
           $ref: '#/components/responses/Bad Request'
@@ -1455,6 +1464,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     patch:
       summary: Update World
@@ -1463,18 +1474,25 @@ paths:
       tags:
         - Worlds
       parameters:
-        - name: Authorization
-          in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+        - name: id
+          in: query
+          description: World ID.
+          required: true
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/World3'
+              description: World
             examples: {}
       responses:
         '200':
@@ -1483,6 +1501,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/World'
+                description: World.
           headers: {}
         '304':
           $ref: '#/components/responses/Not Modified'
@@ -1504,6 +1523,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
     delete:
       summary: Remove World
@@ -1515,17 +1536,17 @@ paths:
         - name: id
           in: query
           description: World ID.
-          required: false
-          example: world
+          required: true
+          example: ''
           schema:
             type: string
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       responses:
         '204':
           description: ''
@@ -1551,6 +1572,8 @@ paths:
           description: ''
       security: []
       x-roles:
+        - COMMON
+        - DEVELOPER
         - ADMIN
   /worlds/places:
     post:
@@ -1563,16 +1586,17 @@ paths:
       parameters:
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       requestBody:
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/Place4'
+              description: Place.
             examples: {}
       responses:
         '200':
@@ -1581,7 +1605,203 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Place'
+                description: Place.
           headers: {}
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - COMMON
+        - DEVELOPER
+        - ADMIN
+    patch:
+      summary: Update Place
+      deprecated: false
+      description: Completely or partially updates an exisiting Place.
+      tags:
+        - Worlds
+        - Places
+      parameters:
+        - name: id
+          in: query
+          description: Place ID.
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Place4'
+              description: Place.
+            examples: {}
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Place'
+                description: Place.
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - COMMON
+        - DEVELOPER
+        - ADMIN
+    delete:
+      summary: Remove Place
+      deprecated: false
+      description: Removes an exisiting Place.
+      tags:
+        - Worlds
+        - Places
+      parameters:
+        - name: id
+          in: query
+          description: Place ID.
+          required: true
+          example: ''
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '204':
+          description: ''
+          headers: {}
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - COMMON
+        - DEVELOPER
+        - ADMIN
+  /operations/order:
+    put:
+      summary: Reorder Collection
+      deprecated: false
+      description: Reorders a specific collection.
+      tags:
+        - Management
+        - Operations
+      parameters:
+        - name: collection
+          in: query
+          description: Target collection.
+          required: true
+          schema:
+            type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              description: Order object.
+              type: object
+              properties:
+                order:
+                  type: array
+                  items:
+                    type: string
+                    description: Entity identifier.
+                  description: List of ordered entities.
+                collection:
+                  type: string
+                  enum:
+                    - CHARACTER
+                    - CREATURE
+                    - ITEM
+                    - PLACE
+                    - WORLD
+                  description: Target collection.
+              required:
+                - order
+                - collection
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
         '400':
           $ref: '#/components/responses/Bad Request'
           description: ''
@@ -1604,33 +1824,51 @@ paths:
       x-roles:
         - ADMIN
     patch:
-      summary: Update Place
+      summary: Move Entity
       deprecated: false
-      description: Completely or partially updates an exisiting Place.
+      description: Moves an entity within its collection.
       tags:
-        - Worlds
-        - Places
+        - Management
+        - Operations
       parameters:
-        - name: Authorization
-          in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+        - name: collection
+          in: query
+          description: Target collection.
+          required: true
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Place4'
-            examples: {}
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: id
+          in: query
+          description: Identifier of the entity to be moved.
+          required: true
+          schema:
+            type: string
+        - name: position
+          in: query
+          description: Position for the entity to be placed at.
+          required: true
+          schema:
+            type: integer
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
       responses:
         '200':
           description: ''
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Place'
+                $ref: '#/components/schemas/Order'
           headers: {}
         '304':
           $ref: '#/components/responses/Not Modified'
@@ -1647,42 +1885,56 @@ paths:
         '405':
           $ref: '#/components/responses/Method Not Allowed'
           description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
         '500':
           $ref: '#/components/responses/Internal Error'
           description: ''
       security: []
       x-roles:
         - ADMIN
-    delete:
-      summary: Remove Place
+  /operations/order/rebuild:
+    post:
+      summary: Rebuild Collection
       deprecated: false
-      description: Removes an exisiting Place.
+      description: Rebuilds a specific collection.
       tags:
-        - Worlds
-        - Places
+        - Management
+        - Operations
       parameters:
-        - name: id
+        - name: collection
           in: query
-          description: Place ID.
+          description: >-
+            Target collection. In this case, if it is not present, every
+            collection will be targeted.
           required: false
-          example: place
           schema:
             type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
         - name: Authorization
           in: header
-          description: Authorization token.
-          example: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
+          description: Authorization token or API key.
+          required: true
+          example: ''
           schema:
             type: string
-            default: 9BVTbqHiqloTZMmpRCBpC4-tEzyvoEiWap62nlxzkOM
       responses:
-        '204':
+        '200':
           description: ''
           content:
             application/json:
               schema:
-                type: 'null'
+                $ref: '#/components/schemas/Order'
           headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
         '400':
           $ref: '#/components/responses/Bad Request'
           description: ''
@@ -1694,6 +1946,71 @@ paths:
           description: ''
         '405':
           $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - ADMIN
+  /operations/translations/fill:
+    post:
+      summary: Fill Translations
+      deprecated: false
+      description: Re-fills or fills every translation for a specific collection.
+      tags:
+        - Management
+        - Operations
+      parameters:
+        - name: collection
+          in: query
+          description: >-
+            Target collection. In this case, if it is not present, every
+            collection will be targeted.
+          required: false
+          schema:
+            type: string
+            enum:
+              - CHARACTER
+              - CREATURE
+              - ITEM
+              - PLACE
+              - WORLD
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Translation'
+          headers: {}
+        '304':
+          $ref: '#/components/responses/Not Modified'
+          description: ''
+        '400':
+          $ref: '#/components/responses/Bad Request'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '409':
+          $ref: '#/components/responses/Conflict'
           description: ''
         '500':
           $ref: '#/components/responses/Internal Error'
@@ -1797,6 +2114,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Place'
+            description: World place.
           description: World places.
         image:
           type: string
@@ -1931,6 +2249,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Place4'
+            description: World place.
           description: World places.
         image:
           type: string
@@ -1983,6 +2302,50 @@ components:
         - description
         - image
       description: Creature object.
+    Order:
+      type: object
+      properties:
+        order:
+          type: array
+          items:
+            type: string
+            description: Entity identifier.
+          description: List of ordered entities.
+        collection:
+          type: string
+          enum:
+            - CHARACTER
+            - CREATURE
+            - ITEM
+            - PLACE
+            - WORLD
+          description: Target collection.
+      required:
+        - order
+        - collection
+      description: Order Object.
+    Translation:
+      type: object
+      properties:
+        filled:
+          type: array
+          items:
+            type: string
+            description: Entity identifier.
+          description: List of translated entities.
+        collection:
+          type: string
+          enum:
+            - CHARACTER
+            - CREATURE
+            - ITEM
+            - PLACE
+            - WORLD
+          description: Target collection.
+      required:
+        - filled
+        - collection
+      description: Order Object.
     Translated String:
       type: object
       properties:
@@ -2037,6 +2400,22 @@ components:
         - owner
       description: Error Response object.
   responses:
+    Not Modified:
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error%20Response'
+          examples:
+            Resource Not Modified:
+              summary: Resource Not Modified
+              value:
+                code: RESOURCE_NOT_MODIFIED
+                message: >-
+                  The resource could not be modified due to some internal
+                  conflict or error.
+                status: 304
+                owner: GYCODING
     Bad Request:
       description: ''
       content:
@@ -2107,6 +2486,22 @@ components:
                 message: Method used to access this resource is not allowed.
                 status: 405
                 owner: GYCODING
+    Conflict:
+      description: ''
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error%20Response'
+          examples:
+            Conflict:
+              summary: Conflict
+              value:
+                code: CONFLICT
+                message: >-
+                  An internal conflict between external data and the API has
+                  occured. Requested data may already exist.
+                status: 409
+                owner: GYCODING
     Internal Error:
       description: ''
       content:
@@ -2173,40 +2568,6 @@ components:
                 message: The resource is not implemented yet.
                 status: 501
                 owner: API_GATEWAY
-    Not Modified:
-      description: ''
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error%20Response'
-          examples:
-            Resource Not Modified:
-              summary: Resource Not Modified
-              value:
-                code: RESOURCE_NOT_MODIFIED
-                message: >-
-                  The resource could not be modified due to some internal
-                  conflict or error.
-                status: 304
-                owner: GYCODING
-    Conflict:
-      description: ''
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/Error%20Response'
-          examples:
-            Conflict:
-              summary: Conflict
-              value:
-                code: CONFLICT
-                message: >-
-                  An internal conflict between external data and the API has
-                  occured. Requested data may already exist.
-                status: 409
-                owner: GYCODING
   securitySchemes: {}
-servers:
-  - url: https://api.gycoding.com/heraldsofchaos
-    description: Production
+servers: []
 security: []
