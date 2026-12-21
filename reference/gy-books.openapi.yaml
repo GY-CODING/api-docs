@@ -1507,6 +1507,64 @@ paths:
         - COMMON
         - DEVELOPER
         - ADMIN
+  /lists/{id}/order:
+    patch:
+      summary: Update List Copy
+      deprecated: false
+      description: Moves a list on a profile.
+      tags:
+        - Lists
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          description: Authorization token or API key.
+          required: true
+          example: ''
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              description: Book List.
+              $ref: '#/components/schemas/BookListOrder'
+            examples: {}
+        required: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookList'
+                description: Book List.
+          headers: {}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+          description: ''
+        '403':
+          $ref: '#/components/responses/Forbidden'
+          description: ''
+        '404':
+          $ref: '#/components/responses/Not Found'
+          description: ''
+        '405':
+          $ref: '#/components/responses/Method Not Allowed'
+          description: ''
+        '500':
+          $ref: '#/components/responses/Internal Error'
+          description: ''
+      security: []
+      x-roles:
+        - COMMON
+        - DEVELOPER
+        - ADMIN
   /lists/{id}/books:
     post:
       summary: Save a Book
@@ -1973,6 +2031,15 @@ components:
       description: Activity object.
       required:
         - id
+    BookListOrder:
+      type: object
+      properties:
+        order:
+          type: integer
+          description: Book List book order.
+      required:
+        - order
+      description: Book List book.
     BookList:
       type: object
       properties:
