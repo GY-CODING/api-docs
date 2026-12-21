@@ -1830,5 +1830,7 @@ components:
                 status: 501
                 owner: API_GATEWAY
   securitySchemes: {}
-servers: []
+servers:
+  - url: https://apidev.gycoding.com/accounts
+    description: DEV
 security: []

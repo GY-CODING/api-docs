@@ -2279,6 +2279,9 @@ components:
           type: string
           format: uri
           description: Place image.
+        world:
+          type: string
+          description: World where the place will be placed at.
       required:
         - name
         - description
@@ -2569,5 +2572,7 @@ components:
                 status: 501
                 owner: API_GATEWAY
   securitySchemes: {}
-servers: []
+servers:
+  - url: https://apidev.gycoding.com/heraldsofchaos
+    description: DEV
 security: []

@@ -618,7 +618,7 @@ paths:
   /profiles/public:
     get:
       summary: List Profiles (Public)
-      deprecated: false
+      deprecated: true
       description: Retrieves a list of users without needing to be authenticated.
       tags:
         - Profile
@@ -714,7 +714,7 @@ paths:
   /profiles/{profileId}/public:
     get:
       summary: Get Profile (Public)
-      deprecated: false
+      deprecated: true
       description: Retrieves a user profile for GY Books.
       tags:
         - Profile
@@ -823,7 +823,7 @@ paths:
   /profiles/{profileId}/halloffame:
     get:
       summary: Get Hall of Fame
-      deprecated: false
+      deprecated: true
       description: Retrieves a user's Hall of Fame.
       tags:
         - Profile
@@ -1225,7 +1225,7 @@ paths:
   /activity/{profileId}:
     get:
       summary: List Activities
-      deprecated: false
+      deprecated: true
       description: Retrieves all the activities made by a user.
       tags:
         - Activity
@@ -1572,7 +1572,7 @@ paths:
         - ADMIN
     patch:
       summary: Update a Book
-      deprecated: false
+      deprecated: true
       description: Updates a book from a specific list.
       tags:
         - Lists
@@ -1830,11 +1830,12 @@ components:
           description: User Profile ID.
         status:
           type: string
+          description: User status regarding this book.
           enum:
             - WANT_TO_READ
             - READING
             - READ
-          description: User status regarding this book.
+            - NOT_FINISHED
         rating:
           type: number
           maximum: 5
@@ -2310,5 +2311,7 @@ components:
                 status: 501
                 owner: API_GATEWAY
   securitySchemes: {}
-servers: []
+servers:
+  - url: https://apidev.gycoding.com/books
+    description: DEV
 security: []
