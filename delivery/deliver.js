@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const yaml = require('js-yaml');
 const { MongoClient } = require("mongodb");
 const Route = require('./route.js');
@@ -14,17 +16,30 @@ function getParameter(ref, components) {
 
 async function fetchAPIRoutes() {
     const apiDocsServicesPaths = [
-        "https://raw.githubusercontent.com/GY-CODING/api-docs/refs/heads/master/reference/heralds-of-chaos.openapi.yaml",
-        "https://raw.githubusercontent.com/GY-CODING/api-docs/refs/heads/master/reference/gy-accounts.openapi.yaml",
-        "https://raw.githubusercontent.com/GY-CODING/api-docs/refs/heads/master/reference/gy-books.openapi.yaml"
-    ];
+        "heralds-of-chaos.openapi.yaml",
+        "gy-accounts.openapi.yaml",
+        "gy-books.openapi.yaml"
+    ].map(file => path.join(__dirname, '..', 'reference', file));
 
     const routes = new Array();
 
     for (const servicePath of apiDocsServicesPaths) {
-        const response = await fetch(servicePath);
-        const yamlText = await response.text();
+        const yamlText = fs.readFileSync(servicePath, 'utf8');
         const openApiSpec = yaml.load(yamlText);
+
+        const serverUrl = openApiSpec?.servers?.[0]?.url;
+        let servicePrefix = "";
+
+        if (typeof serverUrl === 'string' && serverUrl.length > 0) {
+            const firstPathSegment = new URL(serverUrl, 'http://localhost')
+                .pathname
+                .split('/')
+                .filter(Boolean)[0];
+
+            if (firstPathSegment) {
+                servicePrefix = "/" + firstPathSegment;
+            }
+        }
 
         const paths = openApiSpec.paths;
 
@@ -47,7 +62,7 @@ async function fetchAPIRoutes() {
                 const body = route.requestBody ? route.requestBody.content : null;
 
                 const routeObject = new Route(
-                    "/" + openApiSpec.servers[0].url.split('/')[3],
+                    servicePrefix,
                     path,
                     method.toUpperCase(),
                     queryParameters,
