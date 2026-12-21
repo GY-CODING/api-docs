@@ -1509,7 +1509,7 @@ paths:
         - ADMIN
   /lists/{id}/order:
     patch:
-      summary: Update List Copy
+      summary: Move a List
       deprecated: false
       description: Moves a list on a profile.
       tags:
